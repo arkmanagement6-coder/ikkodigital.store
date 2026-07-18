@@ -45,18 +45,22 @@
                                (order && order.status !== 'cancelled' && order.utr !== 'Payment Failed');
             
             if (order && isSuccess) {
-                let totalVal = 999;
-                if (order.total) {
-                    const cleaned = String(order.total).replace(/[^\d.]/g, '');
-                    const parsed = parseFloat(cleaned);
-                    if (!isNaN(parsed)) totalVal = parsed;
+                const firedKey = 'pixel_fired_' + order.id;
+                if (!localStorage.getItem(firedKey)) {
+                    let totalVal = 999;
+                    if (order.total) {
+                        const cleaned = String(order.total).replace(/[^\d.]/g, '');
+                        const parsed = parseFloat(cleaned);
+                        if (!isNaN(parsed)) totalVal = parsed;
+                    }
+                    fbq('track', 'Purchase', {
+                        value: totalVal,
+                        currency: 'INR',
+                        content_type: 'product',
+                        content_ids: order.items.map(item => String(item.id))
+                    });
+                    localStorage.setItem(firedKey, 'true');
                 }
-                fbq('track', 'Purchase', {
-                    value: totalVal,
-                    currency: 'INR',
-                    content_type: 'product',
-                    content_ids: order.items.map(item => String(item.id))
-                });
             }
         }
         
