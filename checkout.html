@@ -161,28 +161,6 @@
                             </div>
                         </div>
 
-                        <!-- SCAN PAY Option -->
-                        <div class="payment-app-row-card" id="card-scanpay" onclick="selectPaymentMethod('scanpay', true)">
-                            <div class="app-info-left">
-                                <div class="app-logo orange-border">
-                                    <svg viewBox="0 0 40 40" width="28" height="28" stroke="#ff8c00" stroke-width="2.5" fill="none">
-                                        <rect x="5" y="5" width="30" height="30" rx="5" stroke="#4a5568" stroke-width="2"/>
-                                        <rect x="10" y="10" width="6" height="6" rx="1"/>
-                                        <rect x="24" y="10" width="6" height="6" rx="1"/>
-                                        <rect x="10" y="24" width="6" height="6" rx="1"/>
-                                        <rect x="24" y="24" width="6" height="6" rx="1"/>
-                                        <line x1="12" y1="20" x2="28" y2="20" stroke="#e53e3e" stroke-dasharray="2 2"/>
-                                    </svg>
-                                </div>
-                                <div class="app-texts">
-                                    <span class="app-name">SCAN PAY</span>
-                                    <span class="app-sub">Scan with any UPI App</span>
-                                </div>
-                            </div>
-                            <div class="app-arrow-right">
-                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="3.5" fill="none"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                            </div>
-                        </div>
 
                     </div>
                 </div>
@@ -195,10 +173,7 @@
                             <span class="price-row-label">Original Price</span>
                             <span class="price-row-value" id="price-original-sum">Rs. 0.00</span>
                         </div>
-                        <div class="price-row highlight-green">
-                            <span class="price-row-label">Product Discount</span>
-                            <span class="price-row-value" id="price-discount-sum">-Rs. 0.00</span>
-                        </div>
+
                         <div class="price-row">
                             <span class="price-row-label">Delivery Charges</span>
                             <span class="price-row-value text-green">FREE</span>
@@ -400,13 +375,10 @@
                 </div>
             `).join('');
 
-            const originalTotal = getOriginalTotal();
             const finalTotal = getCartTotal();
-            const discount = originalTotal - finalTotal;
 
             // Update main details
-            document.getElementById('price-original-sum').innerText = formatPrice(originalTotal);
-            document.getElementById('price-discount-sum').innerText = '-' + formatPrice(discount);
+            document.getElementById('price-original-sum').innerText = formatPrice(finalTotal);
             document.getElementById('price-final-total').innerText = formatPrice(finalTotal);
 
             // Update bottom sticky bar
