@@ -1,0 +1,20 @@
+{
+  "sabpaisaEnabled": false,
+  "sabpaisaClientCode": "JARV1",
+  "sabpaisaApiKey": "sp_R89a1KoXYB9MCf6ODyxjcujarerdUWbnyvv11XpH-kc",
+  "sabpaisaSecretKey": "sec_0w0qHWovFvgZkTa5Ol_O_Vx4xGgBJjlYZtY1bVw8oUE",
+  "sabpaisaMode": "live",
+  "upiEnabled": true,
+  "upiId": "sabpaisa.lucky06@hdfcbank",
+  "merchantName": "JARVIS AI",
+  "firebaseEnabled": true,
+  "firebaseConfig": {
+    "apiKey": "AIzaSyAmxUfqwJjdy1AZ3iqrHCK7DV7cY15ksZM",
+    "authDomain": "ikkodigitalstore.firebaseapp.com",
+    "projectId": "ikkodigitalstore",
+    "storageBucket": "ikkodigitalstore.firebasestorage.app",
+    "messagingSenderId": "374030031009",
+    "appId": "1:374030031009:web:83b167793065f814d8b8e0",
+    "measurementId": "G-0632Y4MRV0"
+  }
+}
