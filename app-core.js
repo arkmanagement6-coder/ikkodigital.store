@@ -2,7 +2,7 @@
 
 // Meta Pixel Initialization & Tracking Logic
 (function() {
-    const pixelId = '947390424330740';
+    const pixelIds = ['947390424330740', '958825056704621'];
     
     // Initialize standard Meta Pixel tracking snippet
     !function(f,b,e,v,n,t,s)
@@ -14,7 +14,9 @@
     s.parentNode.insertBefore(t,s)}(window, document,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     
-    fbq('init', pixelId);
+    pixelIds.forEach(id => {
+        fbq('init', id);
+    });
     fbq('track', 'PageView');
     
     const runTracking = () => {
